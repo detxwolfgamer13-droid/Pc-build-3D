@@ -1,0 +1,187 @@
+import { useState } from 'react'
+
+export default function PCBuilder3D() {
+  const [selectedCPU, setSelectedCPU] = useState('Ryzen 9 7900X')
+  const [selectedGPU, setSelectedGPU] = useState('RTX 5060 Ti')
+  const [selectedRAM, setSelectedRAM] = useState('32GB DDR5')
+  const [selectedStorage, setSelectedStorage] = useState('SSD NVMe 2TB')
+
+  const cpus = ['Ryzen 5 5600', 'Ryzen 7 5700X', 'Ryzen 9 7900X', 'Intel i7-14700K']
+  const gpus = ['RTX 4060', 'RTX 5060 Ti', 'RX 7700 XT', 'RTX 5070']
+  const rams = ['16GB DDR4', '32GB DDR5', '64GB DDR5']
+  const storages = ['SSD 1TB', 'SSD NVMe 2TB', 'SSD NVMe 4TB']
+  const parts = [
+    {
+      name: 'Processador',
+      model: selectedCPU,
+      color: 'from-orange-500 to-red-500',
+      desc: 'Escolha o melhor processador'
+    },
+    {
+      name: 'Placa de Vídeo',
+      model: selectedGPU,
+      color: 'from-green-500 to-emerald-700',
+      desc: 'GPU para jogos e ray tracing'
+    },
+    {
+      name: 'Memória RAM',
+      model: selectedRAM,
+      color: 'from-blue-500 to-cyan-700',
+      desc: 'Mais memória para desempenho'
+    },
+    {
+      name: 'Armazenamento',
+      model: selectedStorage,
+      color: 'from-purple-500 to-violet-700',
+      desc: 'SSD ultra rápido'
+    }
+  ]
+
+  return (
+    <div className="min-h-screen bg-black text-white overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-black to-zinc-900" />
+
+      <header className="relative z-10 p-8 border-b border-zinc-800 backdrop-blur-sm">
+        <h1 className="text-5xl font-black tracking-tight bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+          PC Builder 3D
+        </h1>
+        <p className="text-zinc-400 mt-3 text-lg">
+          Veja seu PC peça por peça em um visual futurista 3D.
+        </p>
+      </header>
+
+      <main className="relative z-10 grid lg:grid-cols-2 gap-8 p-8">
+        <section>
+          <h2 className="text-2xl font-bold mb-6">Escolha as Peças</h2>
+
+          <div className="grid gap-5 mb-8">
+            <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
+              <label className="text-lg font-bold text-orange-400 block mb-3">Processador</label>
+              <select
+                value={selectedCPU}
+                onChange={(e) => setSelectedCPU(e.target.value)}
+                className="w-full bg-black border border-zinc-700 rounded-2xl p-4 text-white"
+              >
+                {cpus.map((cpu) => (
+                  <option key={cpu}>{cpu}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
+              <label className="text-lg font-bold text-green-400 block mb-3">Placa de Vídeo</label>
+              <select
+                value={selectedGPU}
+                onChange={(e) => setSelectedGPU(e.target.value)}
+                className="w-full bg-black border border-zinc-700 rounded-2xl p-4 text-white"
+              >
+                {gpus.map((gpu) => (
+                  <option key={gpu}>{gpu}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
+              <label className="text-lg font-bold text-cyan-400 block mb-3">Memória RAM</label>
+              <select
+                value={selectedRAM}
+                onChange={(e) => setSelectedRAM(e.target.value)}
+                className="w-full bg-black border border-zinc-700 rounded-2xl p-4 text-white"
+              >
+                {rams.map((ram) => (
+                  <option key={ram}>{ram}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
+              <label className="text-lg font-bold text-purple-400 block mb-3">Armazenamento</label>
+              <select
+                value={selectedStorage}
+                onChange={(e) => setSelectedStorage(e.target.value)}
+                className="w-full bg-black border border-zinc-700 rounded-2xl p-4 text-white"
+              >
+                {storages.map((storage) => (
+                  <option key={storage}>{storage}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <h2 className="text-2xl font-bold mb-6">Peças Selecionadas</h2>
+
+          <div className="grid gap-5">
+            {parts.map((part, index) => (
+              <div
+                key={index}
+                className="group relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/70 backdrop-blur-md p-6 transition-all hover:scale-[1.02] hover:border-cyan-400"
+              >
+                <div
+                  className={`absolute inset-0 opacity-20 bg-gradient-to-r ${part.color}`}
+                />
+
+                <div className="relative z-10 flex items-center justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold">{part.name}</h3>
+                    <p className="text-cyan-300 mt-1">{part.model}</p>
+                    <p className="text-zinc-400 text-sm mt-2">{part.desc}</p>
+                  </div>
+
+                  <div
+                    className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${part.color} shadow-2xl transform group-hover:rotate-12 transition-transform duration-500`}
+                    style={{
+                      transformStyle: 'preserve-3d'
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="flex flex-col items-center justify-center">
+          <h2 className="text-2xl font-bold mb-6">Visual 3D do Setup</h2>
+
+          <div className="relative perspective-[1200px]">
+            <div
+              className="relative w-[320px] h-[500px] rounded-[40px] border border-cyan-500/40 bg-zinc-900/80 shadow-[0_0_60px_rgba(0,255,255,0.25)]"
+              style={{
+                transform: 'rotateX(10deg) rotateY(-12deg)',
+                transformStyle: 'preserve-3d'
+              }}
+            >
+              <div className="absolute inset-4 rounded-[30px] border border-zinc-700 bg-black overflow-hidden">
+                <div className="absolute top-5 left-5 right-5 h-24 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 shadow-lg animate-pulse" />
+
+                <div className="absolute top-36 left-5 right-5 h-32 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-700 shadow-lg" />
+
+                <div className="absolute top-[290px] left-5 right-5 flex gap-4">
+                  <div className="flex-1 h-16 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-600" />
+                  <div className="flex-1 h-16 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-600" />
+                </div>
+
+                <div className="absolute bottom-5 left-5 right-5 h-20 rounded-2xl bg-gradient-to-r from-purple-500 to-violet-700" />
+
+                <div className="absolute top-0 right-0 w-2 h-full bg-cyan-400 shadow-[0_0_25px_rgba(0,255,255,0.9)]" />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 w-full max-w-md">
+            <button className="bg-cyan-500 hover:bg-cyan-400 transition-all text-black font-bold py-4 rounded-2xl shadow-lg shadow-cyan-500/30">
+              Montar PC
+            </button>
+
+            <button className="bg-zinc-800 hover:bg-zinc-700 transition-all text-white font-bold py-4 rounded-2xl border border-zinc-700">
+              Ver FPS
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer className="relative z-10 p-6 border-t border-zinc-800 text-center text-zinc-500">
+        Site criado para visualizar peças de PC em estilo 3D.
+      </footer>
+    </div>
+  )
+}
